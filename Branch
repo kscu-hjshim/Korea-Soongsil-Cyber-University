@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSCU Vanuatu – 외국인 신입학 지원 / International Student Admission</title>
+<style>
+:root{
+  --navy:#003087;--navy-dark:#001f5c;--navy-mid:#1a4fa8;
+  --accent:#C41E3A;--gold:#B8860B;
+  --bg:#f5f6fa;--card:#fff;--border:#e0e4ef;
+  --text:#1a1a2e;--muted:#5a6382;
+  --tag-ko:#e8eef8;--tag-ko-t:#003087;
+  --tag-ai:#e8f5e9;--tag-ai-t:#1a6b2f;
+  --tag-sf:#fff8e1;--tag-sf-t:#8a5a00;
+  --tag-core:#fce4ec;--tag-core-t:#880e2f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--navy)}
+
+/* ===== HERO ===== */
+.hero{
+  background:linear-gradient(135deg,#001540 0%,#003087 55%,#0a4da0 100%);
+  padding:0 0 1.5rem;color:#fff;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 22px);
+  pointer-events:none;
+}
+
+/* header bar */
+.hero-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px 14px;border-bottom:1px solid rgba(255,255,255,.12);
+  position:relative;z-index:2;
+}
+.hero-bar-left{display:flex;align-items:center;gap:14px}
+.logo-box{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:10px;
+}
+/* SVG 숭실 로고 */
+.logo-svg{width:36px;height:36px;flex-shrink:0}
+.logo-text{line-height:1.2}
+.logo-text strong{font-size:13px;display:block;letter-spacing:.3px}
+.logo-text span{font-size:10px;color:#9bb8e0;letter-spacing:.2px}
+
+.flags{display:flex;align-items:center;gap:8px}
+/* SVG 국기들 */
+.flag-svg{border-radius:3px;border:1px solid rgba(255,255,255,.3);flex-shrink:0}
+.flag-plus{font-size:14px;color:rgba(255,255,255,.5)}
+
+.hero-bar-right{}
+.admission-badge{
+  background:rgba(196,30,58,.85);border:1px solid rgba(255,255,255,.3);
+  border-radius:20px;padding:4px 14px;font-size:11px;letter-spacing:.8px;
+  text-transform:uppercase;font-weight:600;
+}
+
+/* hero body */
+.hero-body{padding:1.5rem 2rem .5rem;position:relative;z-index:2}
+.hero-title{font-size:1.9rem;font-weight:800;line-height:1.2;margin-bottom:.25rem}
+.hero-title span{display:block;font-size:1.1rem;font-weight:400;color:#9bb8e8;margin-top:.2rem}
+.hero-sub{font-size:.875rem;color:#aac4e8;max-width:560px;line-height:1.65;margin-top:.75rem}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.chip{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:99px;padding:4px 12px;font-size:12px;color:#d8e8f8;
+  display:flex;align-items:center;gap:5px;
+}
+
+/* ===== LANG TOGGLE ===== */
+.lang-bar{
+  display:flex;background:var(--card);border-radius:8px;
+  border:1px solid var(--border);overflow:hidden;margin:1rem 2rem 0;width:fit-content;
+}
+.lang-btn{
+  padding:7px 18px;font-size:13px;border:none;background:transparent;
+  cursor:pointer;color:var(--muted);font-weight:500;transition:background .15s;
+}
+.lang-btn:not(:last-child){border-right:1px solid var(--border)}
+.lang-btn.active{background:var(--navy);color:#fff}
+
+/* ===== TABS ===== */
+.tabs{
+  display:flex;overflow-x:auto;gap:0;border-bottom:1px solid var(--border);
+  padding:0 2rem;background:var(--card);margin-top:1.25rem;
+}
+.tab-btn{
+  padding:10px 16px;font-size:13px;border:none;background:transparent;
+  cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;
+  margin-bottom:-1px;white-space:nowrap;transition:color .15s;font-weight:500;
+}
+.tab-btn.active{color:var(--navy);border-bottom-color:var(--navy)}
+.tab-btn svg{vertical-align:-3px;margin-right:5px;width:15px;height:15px}
+
+/* ===== SECTIONS ===== */
+.section{padding:1.75rem 2rem 0;display:none}
+.section.active{display:block}
+
+.section-title{
+  font-size:1rem;font-weight:700;margin-bottom:1rem;padding-bottom:.5rem;
+  border-bottom:2px solid var(--navy);display:flex;align-items:center;gap:8px;
+  color:var(--text);
+}
+.section-title svg{color:var(--navy);width:18px;height:18px;flex-shrink:0}
+
+/* bilingual */
+.bilingual{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem}
+.bi-ko{border-left:3px solid var(--navy);padding-left:10px}
+.bi-en{border-left:3px solid var(--accent);padding-left:10px}
+.bi-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.bi-text{font-size:13.5px;line-height:1.7;color:var(--text)}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem}
+.card-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.card-title svg{color:var(--navy);width:16px;height:16px}
+
+/* checklist */
+.checklist{list-style:none;display:flex;flex-direction:column;gap:8px}
+.checklist li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.5}
+.checklist li svg{color:var(--navy);flex-shrink:0;margin-top:2px;width:16px;height:16px}
+.checklist li .sub{font-size:11.5px;color:var(--muted);display:block;margin-top:2px}
+
+/* info grid */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
+.info-card-label{font-size:11px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.info-card-val{font-size:13px;font-weight:600;color:var(--text);line-height:1.5}
+
+/* form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:4px}
+.form-group.full{grid-column:1/-1}
+.bi-field-label{display:flex;gap:6px;font-size:11px;color:var(--muted);margin-bottom:3px}
+.bi-field-label .ko{color:var(--navy);font-weight:600}
+.bi-field-label .en{color:#993322}
+.req{color:var(--accent);margin-left:2px}
+
+input,select,textarea{
+  font-family:inherit;font-size:13.5px;border:1px solid var(--border);
+  border-radius:8px;padding:8px 10px;background:#fff;color:var(--text);
+  outline:none;transition:border-color .15s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 0 2px rgba(0,48,135,.1)}
+textarea{resize:vertical;min-height:80px}
+
+.upload-box{
+  border:1px dashed #b0bcd8;border-radius:8px;padding:14px;text-align:center;
+  cursor:pointer;transition:background .15s;font-size:12.5px;color:var(--muted);
+}
+.upload-box:hover{background:#f0f4fb}
+.upload-box svg{width:28px;height:28px;display:block;margin:0 auto 4px;color:var(--navy)}
+.upload-box small{display:block;font-size:11px;margin-top:4px;color:var(--muted)}
+.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.upload-label{font-size:12px;color:var(--muted);margin-bottom:5px}
+
+/* tags */
+.course-tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:99px;margin-bottom:5px;font-weight:600}
+.tag-ko{background:var(--tag-ko);color:var(--tag-ko-t)}
+.tag-ai{background:var(--tag-ai);color:var(--tag-ai-t)}
+.tag-sf{background:var(--tag-sf);color:var(--tag-sf-t)}
+.tag-core{background:var(--tag-core);color:var(--tag-core-t)}
+
+/* curriculum */
+.year-tabs{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.year-btn{
+  padding:5px 16px;font-size:12px;border:1px solid var(--border);border-radius:99px;
+  background:transparent;cursor:pointer;color:var(--muted);font-weight:500;transition:all .15s;
+}
+.year-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.course-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.course-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.course-name{font-size:13px;font-weight:600;color:var(--text)}
+.course-name-en{font-size:11px;color:var(--muted);margin-top:1px}
+.course-credits{font-size:11px;color:var(--muted);margin-top:4px}
+.course-credits span{color:var(--navy);font-weight:600}
+
+/* submit */
+.submit-area{padding:1.5rem 2rem 2rem}
+.submit-notice{
+  background:#eef2fa;border-left:3px solid var(--navy);
+  border-radius:0 8px 8px 0;padding:10px 14px;font-size:12.5px;color:var(--navy);
+  margin-bottom:1rem;line-height:1.6;
+}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.submit-btn{
+  flex:1;min-width:200px;padding:14px;background:var(--navy);color:#fff;
+  border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s;
+}
+.submit-btn:hover{background:#0a3da0}
+.export-btn{
+  flex:1;min-width:200px;padding:14px;background:#1a6b2f;color:#fff;
+  border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s;
+}
+.export-btn:hover{background:#155a26}
+.export-btn svg,.submit-btn svg{width:18px;height:18px}
+
+.divider{height:1px;background:var(--border);margin:1.5rem 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* toast */
+#toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:#1a6b2f;color:#fff;padding:10px 22px;border-radius:99px;
+  font-size:13px;font-weight:500;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999;
+}
+#toast.show{opacity:1}
+
+@media(max-width:600px){
+  .bilingual,.form-grid,.course-grid,.info-grid,.contact-grid,.upload-grid{grid-template-columns:1fr}
+  .hero-body{padding:1.2rem 1rem .5rem}
+  .hero-bar{padding:10px 1rem}
+  .hero-title{font-size:1.4rem}
+  .section,.submit-area,.tabs,.lang-bar{padding-left:1rem;padding-right:1rem}
+  .lang-bar{margin:1rem 1rem 0}
+}
+</style>
+</head>
+<body>
+
+<div id="toast">✓ 데이터가 CSV로 저장되었습니다 / Data exported to CSV</div>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-bar">
+    <div class="hero-bar-left">
+      <!-- 숭실사이버대학교 로고 (SVG) -->
+      <div class="logo-box">
+        <svg class="logo-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="6" fill="#003087"/>
+          <!-- 숭실 S 심볼 -->
+          <path d="M8 10 C8 10 10 8 18 8 C26 8 28 12 28 14 C28 18 24 18 18 19 C12 20 8 21 8 25 C8 29 12 29 18 29 C24 29 28 27 28 26" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          <circle cx="28" cy="14" r="1.5" fill="#FFD700"/>
+          <circle cx="8" cy="25" r="1.5" fill="#FFD700"/>
+        </svg>
+        <div class="logo-text">
+          <strong>숭실사이버대학교</strong>
+          <span>Korea Soongsil Cyber University</span>
+        </div>
+      </div>
+
+      <!-- 국기들 -->
+      <div class="flags">
+        <!-- 태극기 (한국) -->
+        <svg class="flag-svg" width="44" height="30" viewBox="0 0 44 30" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="30" fill="#fff"/>
+          <!-- 태극 원 -->
+          <circle cx="22" cy="15" r="7" fill="#CD2E3A"/>
+          <path d="M 22 8 A 7 7 0 0 1 22 22 A 3.5 3.5 0 0 1 22 15 A 3.5 3.5 0 0 0 22 8Z" fill="#003478"/>
+          <!-- 건(좌상) -->
+          <g stroke="#000" stroke-width="1.2">
+            <line x1="5" y1="6" x2="12" y2="3"/><line x1="5" y1="8.5" x2="12" y2="5.5"/><line x1="5" y1="11" x2="12" y2="8"/>
+          </g>
+          <!-- 이(우하) -->
+          <g stroke="#000" stroke-width="1.2">
+            <line x1="32" y1="22" x2="39" y2="19"/>
+            <line x1="32" y1="24.5" x2="35" y2="23.3"/><line x1="36" y1="22.3" x2="39" y2="21"/>
+            <line x1="32" y1="27" x2="39" y2="24"/>
+          </g>
+          <!-- 감(우상) -->
+          <g stroke="#000" stroke-width="1.2">
+            <line x1="32" y1="3" x2="39" y2="6"/>
+            <line x1="32" y1="5.5" x2="34.5" y2="6.7"/><line x1="36.5" y1="7.7" x2="39" y2="8.5"/>
+            <line x1="32" y1="8" x2="39" y2="11"/>
+          </g>
+          <!-- 리(좌하) -->
+          <g stroke="#000" stroke-width="1.2">
+            <line x1="5" y1="19" x2="12" y2="22"/>
+            <line x1="5" y1="21.5" x2="9" y2="23.3"/><line x1="5" y1="24" x2="12" y2="27"/>
+          </g>
+        </svg>
+
+        <span class="flag-plus">✕</span>
+
+        <!-- 바누아투 국기 -->
+        <svg class="flag-svg" width="44" height="30" viewBox="0 0 44 30" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="30" fill="#009A44"/>
+          <rect y="0" width="44" height="14" fill="#009A44"/>
+          <rect y="16" width="44" height="14" fill="#D21034"/>
+          <rect y="13" width="44" height="4" fill="#000"/>
+          <!-- 검정 삼각형 -->
+          <polygon points="0,0 20,15 0,30" fill="#000"/>
+          <!-- 황금 삼각형 -->
+          <polygon points="0,2 17,15 0,28" fill="#FFD100"/>
+          <!-- 황금 문장 (boar tusk + leaf) -->
+          <ellipse cx="9" cy="15" rx="4" ry="5.5" fill="none" stroke="#FFD100" stroke-width="1.2"/>
+          <path d="M7 12 Q9 10 11 12 Q12 15 9 18 Q6 15 7 12Z" fill="#FFD100" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-bar-right">
+      <span class="admission-badge">외국인전형 · Foreign Admission 2026</span>
+    </div>
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-title">
+      숭실사이버대학교
+      <span>Korea Soongsil Cyber University (KSCU)</span>
+    </div>
+    <p class="hero-sub">
+      바누아투 외국인 학생 입학지원 — 온라인 수업만으로 취득하는 정규 4년제 학사학위<br>
+      Vanuatu International Student Admission · Full online 4-Year Bachelor's Degree Program
+    </p>
+    <div class="hero-chips">
+      <div class="chip">📅 2026학년도 / AY 2026</div>
+      <div class="chip">💻 100% Online</div>
+      <div class="chip">🎓 4년제 학사 / 4-Year B.A.</div>
+      <div class="chip">🇻🇺 Vanuatu</div>
+    </div>
+  </div>
+</div>
+
+<!-- LANG TOGGLE -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('both',this)">국문 + English</button>
+  <button class="lang-btn" onclick="setLang('ko',this)">한국어만</button>
+  <button class="lang-btn" onclick="setLang('en',this)">English only</button>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="setTab('overview',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>안내 / Overview
+  </button>
+  <button class="tab-btn" onclick="setTab('curriculum',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>커리큘럼 / Curriculum
+  </button>
+  <button class="tab-btn" onclick="setTab('apply',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>지원서 / Application
+  </button>
+  <button class="tab-btn" onclick="setTab('docs',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>제출서류 / Documents
+  </button>
+</div>
+
+<!-- ===== OVERVIEW ===== -->
+<div class="section active" id="tab-overview">
+  <div class="section-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    외국인전형 안내 / Foreign Student Admission Guide
+  </div>
+  <div class="bilingual">
+    <div class="bi-ko">
+      <div class="bi-label">한국어</div>
+      <div class="bi-text">숭실사이버대학교 외국인전형은 부모 중 한 명 이상이 외국인이거나, 외국 교육기관에서 전 교육과정을 이수한 자를 대상으로 합니다. 온라인 수업만으로 정규 4년제 학사학위 및 국가자격증 취득이 가능합니다.</div>
+    </div>
+    <div class="bi-en">
+      <div class="bi-label">English</div>
+      <div class="bi-text">The KSCU Foreign Student Admission is open to applicants with at least one foreign parent, or those who completed their entire education abroad. Students can earn a full 4-year bachelor's degree entirely online.</div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+    지원자격 / Eligibility
+  </div>
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      필수 요건 / Required Conditions
+    </div>
+    <ul class="checklist">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <div><strong>고등학교 졸업 이상 / High school graduate or equivalent</strong><br><span class="sub">법령에 따라 동등 학력 인정자 포함 · Including those recognized as equivalent by law</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <div><strong>외국 국적자 (부모 모두 외국인) / Foreign national</strong><br><span class="sub">또는 초·중·고 전 교육과정을 해외에서 이수한 자 · Or completed all K-12 education abroad</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <div><strong>바누아투 국적자 우선 지원 가능 / Vanuatu nationals encouraged to apply</strong><br><span class="sub">해당국 한국대사관 발급 서류 제출 필요 · Documents issued by Korean Embassy in Vanuatu required</span></div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    전형일정 / Admission Schedule
+  </div>
+  <div class="info-grid">
+    <div class="info-card"><div class="info-card-label">원서접수 / Application Period</div><div class="info-card-val">2026년 7월~8월<br>July – August 2026</div></div>
+    <div class="info-card"><div class="info-card-label">합격자 발표 / Results</div><div class="info-card-val">2026년 8월 중<br>Mid August 2026</div></div>
+    <div class="info-card"><div class="info-card-label">전형방법 / Selection Method</div><div class="info-card-val">학업계획서 70점<br>+ 적성검사 30점</div></div>
+    <div class="info-card"><div class="info-card-label">전형료 / Application Fee</div><div class="info-card-val">30,000원 (KRW)<br>카드 / 계좌이체</div></div>
+  </div>
+
+  <div class="section-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    학과 안내 / Department
+  </div>
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+      한국어교육학과 (Korean Language Education)
+    </div>
+    <div style="font-size:13px;line-height:1.7">
+      외국인을 위한 <strong>비즈니스 한국어</strong> 전공과목, <strong>AI 관련 교양과목</strong>, 남서울대학교 협력 <strong>스마트팜</strong> 과목이 포함된 융합형 커리큘럼입니다.<br>
+      <span style="color:var(--muted)">A convergence curriculum featuring Business Korean for Foreigners, AI-related liberal arts, and Smart Farm courses in partnership with Namseoul University.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CURRICULUM ===== -->
+<div class="section" id="tab-curriculum">
+  <div class="section-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    4년 학사 커리큘럼 / 4-Year Bachelor's Curriculum
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;font-size:12px">
+    <span><span class="course-tag tag-ko">한국어</span> 한국어교육</span>
+    <span><span class="course-tag tag-ai">AI</span> AI·디지털 교양</span>
+    <span><span class="course-tag tag-sf">스마트팜</span> 스마트팜 (남서울대)</span>
+    <span><span class="course-tag tag-core">교양</span> 기초교양</span>
+  </div>
+  <div class="year-tabs">
+    <button class="year-btn active" onclick="setYear(1,this)">1학년 / Year 1</button>
+    <button class="year-btn" onclick="setYear(2,this)">2학년 / Year 2</button>
+    <button class="year-btn" onclick="setYear(3,this)">3학년 / Year 3</button>
+    <button class="year-btn" onclick="setYear(4,this)">4학년 / Year 4</button>
+  </div>
+  <div id="year-content"></div>
+  <div class="divider"></div>
+  <div style="font-size:12px;color:var(--muted);line-height:1.7">
+    ※ 졸업학점: 총 140학점 이상 · Total 140+ credits required for graduation<br>
+    ※ 남서울대학교 스마트팜학과 협력과목은 학점교류 협정에 따라 이수<br>
+    ※ 커리큘럼은 학교 사정에 따라 변경될 수 있음 · Curriculum subject to change
+  </div>
+</div>
+
+<!-- ===== APPLICATION ===== -->
+<div class="section" id="tab-apply">
+  <div class="section-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    입학 지원서 / Application Form
+  </div>
+
+  <!-- 1. 개인정보 -->
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      1. 개인정보 / Personal Information
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><div class="bi-field-label"><span class="ko">성명 (한글)</span><span class="en">Name in Korean</span></div><input id="f_name_kr" type="text" placeholder="홍길동"></div>
+      <div class="form-group"><div class="bi-field-label"><span class="ko">성명 (영문)</span><span class="en">Name in English<span class="req">*</span></span></div><input id="f_name_en" type="text" placeholder="HONG GIL DONG"></div>
+      <div class="form-group"><div class="bi-field-label"><span class="ko">생년월일</span><span class="en">Date of Birth<span class="req">*</span></span></div><input id="f_dob" type="date"></div>
+      <div class="form-group"><div class="bi-field-label"><span class="ko">성별</span><span class="en">Gender<span class="req">*</span></span></div>
+        <select id="f_gender"><option value="">선택 / Select</option><option>남 / Male</option><option>여 / Female</option><option>기타 / Other</option></select></div>
+      <div class="form-group"><div class="bi-field-label"><span class="ko">국적</span><span class="en">Nationality<span class="req">*</span></span></div><input id="f_nationality" type="text" value="Vanuatu" readonly style="background:#f5f6fa"></div>
+      <div class="form-group"><div class="bi-field-label"><span class="ko">여권번호</span><span class="en">Passport Number<span class="req">*</span></span></div><input id="f_passport" type="text" placeholder="VU000000"></div>
+      <div class="form-group full"><div class="bi-field-label"><span class="ko">현재 주소 (바누아투)</span><span class="en">Current Address in Vanuatu<span class="req">*</span></span></div><input id="f_address" type="text" placeholder="Village / Area, Island, Vanuatu"></div>
+      <div class="form-group"><div class="bi-field-label"><span class="ko">이메일</span><span class="en">Email Address<span class="req">*</span></span></div><input id="f_email" type="email" placeholder="example@email.com"></div>
+      <div class="form-group"><div class="bi-field-label"><span class="ko">연락처 (WhatsApp/Phone)</span><span class="en">Contact Number<span class="req">*</span></span></div><input id="f_phone" type="tel" placeholder="+678 XXX XXXX"></div>
+    </div>
+  </div>
+
+  <!-- 2. 학력 -->
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      2. 학력사항 / Educational Background
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><div class="bi-field-label"><span class="ko">최종학력</span><span class="en">Highest Education<span class="req">*</span></span></div>
+        <select id="f_edu"><option value="">선택 / Select</option><option>고등학교 졸업 / High School Graduate</option><option>전문대학 졸업 / Associate Degree</option><option>대학교 재학/졸업 / University</option></select></div>
+      <div class="form-group"><div class="bi-field-label"><span class="ko">졸업(예정)연도</span><span class="en">Graduation Year<span class="req">*</span></span></div><input id="f_grad_year" type="number" placeholder="2024" min="2000" max="2030"></div>
+      <div class="form-group full"><div class="bi-field-label"><span class="ko">출신 학교명 (영문)</span><span class="en">School Name in English<span class="req">*</span></span></div><input id="f_school" type="text" placeholder="e.g. Malapoa College / Vanuatu Secondary School"></div>
+      <div class="form-group full"><div class="bi-field-label"><span class="ko">학교 소재지</span><span class="en">School Location<span class="req">*</span></span></div><input id="f_school_loc" type="text" placeholder="e.g. Port Vila, Vanuatu"></div>
+    </div>
+  </div>
+
+  <!-- 3. 한국어 능력 -->
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+      3. 한국어 능력 / Korean Language Proficiency
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><div class="bi-field-label"><span class="ko">TOPIK 급수</span><span class="en">TOPIK Level</span></div>
+        <select id="f_topik"><option value="">없음 / None</option><option>TOPIK 1급</option><option>TOPIK 2급</option><option>TOPIK 3급</option><option>TOPIK 4급</option><option>TOPIK 5급</option><option>TOPIK 6급</option></select></div>
+      <div class="form-group"><div class="bi-field-label"><span class="ko">한국어 학습 기간</span><span class="en">Korean Learning Duration</span></div>
+        <select id="f_kor_dur"><option value="">선택 / Select</option><option>6개월 미만</option><option>6개월~1년</option><option>1~2년</option><option>2년 이상</option></select></div>
+      <div class="form-group full"><div class="bi-field-label"><span class="ko">기타 언어 능력</span><span class="en">Other Language Skills</span></div><input id="f_langs" type="text" placeholder="e.g. English (Fluent), French (Intermediate), Bislama (Native)"></div>
+    </div>
+  </div>
+
+  <!-- 4. 지원 정보 -->
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      4. 지원 정보 / Application Details
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><div class="bi-field-label"><span class="ko">지원 학과</span><span class="en">Department<span class="req">*</span></span></div>
+        <select id="f_dept"><option>한국어교육학과 (Korean Language Education)</option></select></div>
+      <div class="form-group"><div class="bi-field-label"><span class="ko">지원 학기</span><span class="en">Semester<span class="req">*</span></span></div>
+        <select id="f_semester"><option>2026년 2학기 (September)</option><option>2027년 1학기 (March)</option></select></div>
+      <div class="form-group full"><div class="bi-field-label"><span class="ko">관심 트랙</span><span class="en">Interest Track</span></div>
+        <select id="f_track"><option>비즈니스 한국어 + AI</option><option>비즈니스 한국어 + 스마트팜</option><option>전체 통합 커리큘럼</option></select></div>
+    </div>
+  </div>
+
+  <!-- 5. 학업계획서 -->
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      5. 학업계획서 / Statement of Purpose
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="form-group full"><div class="bi-field-label"><span class="ko">① 성장과정 및 현재생활</span><span class="en">① Background & Current Life (200–500 chars)</span></div>
+        <textarea id="f_stmt1" placeholder="성장과정, 학교생활, 현재 생활 및 인성에 대해 기술해 주세요.&#10;Describe your background, school life, current activities, and personal character."></textarea></div>
+      <div class="form-group full"><div class="bi-field-label"><span class="ko">② 지원동기</span><span class="en">② Motivation for Applying (200–500 chars)</span></div>
+        <textarea id="f_stmt2" placeholder="학교 및 전공 선택의 동기를 기술해 주세요.&#10;Explain why you chose KSCU and this major."></textarea></div>
+      <div class="form-group full"><div class="bi-field-label"><span class="ko">③ 학업 및 진로계획</span><span class="en">③ Academic & Career Plan (200–500 chars)</span></div>
+        <textarea id="f_stmt3" placeholder="입학 후 학교생활 및 졸업 후 진로계획을 기술해 주세요.&#10;Describe your plans during and after study."></textarea></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DOCUMENTS ===== -->
+<div class="section" id="tab-docs">
+  <div class="section-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    제출서류 안내 / Required Documents
+  </div>
+  <div class="card">
+    <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>필수 제출서류 / Mandatory Documents</div>
+    <ul class="checklist">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><div>입학원서 (온라인 작성) / Online Application Form<br><span class="sub">go.kcu.ac 에서 온라인 작성 · Complete online at go.kcu.ac</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><div>고등학교 졸업증명서 원본 / High School Graduation Certificate (Original)<br><span class="sub">해당국 한국대사관 또는 교육주관부서 발급 · Issued by Korean Embassy in Vanuatu</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><div>고등학교 성적증명서 원본 / Official High School Transcript (Original)</div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><div>여권 사본 / Passport Copy<br><span class="sub">유효기간 확인 · Check expiry date</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><div>증명사진 1매 / Passport-size Photo (1 copy)<br><span class="sub">최근 3개월 이내 촬영 · Taken within 3 months</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><div>학업계획서 / Statement of Purpose<br><span class="sub">온라인 입학원서에 포함 (70점) · Included in online application</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div>적성검사 / Aptitude Test<br><span class="sub">온라인 입학원서에 포함 (30점) · Included in online application</span></div></li>
+    </ul>
+  </div>
+  <div class="card" style="border-left:3px solid var(--accent)">
+    <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>서류 제출 유의사항 / Important Notes</div>
+    <ul class="checklist">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div>모든 서류는 <strong>원본 제출</strong> 원칙 (FAX·복사본·PDF 불가)<br>All documents must be <strong>originals</strong></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div>인터넷 발급 문서는 발급 <strong>90일 이내</strong> 문서만 유효<br>Online-issued documents valid within <strong>90 days</strong></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div>제출처: 서울시 동작구 상도로 369 숭실대학교 미래관 B103호 숭실사이버대학교 입학홍보처</div></li>
+    </ul>
+  </div>
+
+  <div class="section-title" style="margin-top:.5rem">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+    서류 업로드 / Document Upload (사전 스캔본)
+  </div>
+  <div class="upload-grid">
+    <div><div class="upload-label">졸업증명서 / Graduation Cert.</div><div class="upload-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>클릭하여 업로드 / Click to upload<small>PDF, JPG, PNG · 최대 10MB</small></div></div>
+    <div><div class="upload-label">성적증명서 / Transcript</div><div class="upload-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>클릭하여 업로드 / Click to upload<small>PDF, JPG, PNG · 최대 10MB</small></div></div>
+    <div><div class="upload-label">여권 사본 / Passport</div><div class="upload-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>클릭하여 업로드 / Click to upload<small>PDF, JPG, PNG · 최대 10MB</small></div></div>
+    <div><div class="upload-label">증명사진 / Photo</div><div class="upload-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>클릭하여 업로드 / Click to upload<small>JPG, PNG · 최대 5MB</small></div></div>
+  </div>
+</div>
+
+<!-- ===== SUBMIT AREA ===== -->
+<div class="submit-area" id="submit-area" style="display:none">
+  <div class="submit-notice">
+    ※ 제출 전 모든 항목을 확인해 주세요. 기재 오류로 인한 불이익은 지원자 본인에게 있습니다.<br>
+    Please review all entries before submitting. Errors in the application are the applicant's responsibility.
+  </div>
+  <div class="btn-row">
+    <button class="submit-btn" onclick="submitApp()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      지원서 제출하기 / Submit Application
+    </button>
+    <button class="export-btn" onclick="exportCSV()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      엑셀용 CSV 내보내기 / Export to CSV
+    </button>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div style="padding:0 2rem;margin-top:1.5rem">
+  <div class="section-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.72 12 19.79 19.79 0 0 1 1.62 3.41 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    문의 / Contact
+  </div>
+  <div class="contact-grid" style="margin-bottom:2rem">
+    <div class="info-card"><div class="info-card-label">입학 문의 / Admissions</div><div class="info-card-val">📞 02-708-7700<br>🌐 go.kcu.ac</div></div>
+    <div class="info-card"><div class="info-card-label">제출 주소 / Mailing Address</div><div class="info-card-val" style="font-size:12px">서울 동작구 상도로 369<br>숭실대학교 미래관 B103<br>숭실사이버대학교 입학홍보처</div></div>
+  </div>
+</div>
+
+<script>
+const curriculum = {
+  1:[
+    {tag:'tag-ko',label:'한국어',name:'비즈니스 한국어 입문',en:'Intro to Business Korean',cr:3},
+    {tag:'tag-ko',label:'한국어',name:'한국어 말하기·듣기 기초',en:'Basic Korean Speaking & Listening',cr:3},
+    {tag:'tag-ai',label:'AI',name:'디지털 리터러시와 AI 이해',en:'Digital Literacy & AI Basics',cr:3},
+    {tag:'tag-ai',label:'AI',name:'AI 활용 실습',en:'AI Tools in Practice',cr:2},
+    {tag:'tag-sf',label:'스마트팜',name:'스마트팜 개론 (남서울대)',en:'Intro to Smart Farm (Namseoul)',cr:3},
+    {tag:'tag-core',label:'교양',name:'대학생활과 진로설계',en:'University Life & Career Planning',cr:2},
+    {tag:'tag-core',label:'교양',name:'한국사회의 이해',en:'Understanding Korean Society',cr:2},
+    {tag:'tag-core',label:'교양',name:'기초통계와 데이터 읽기',en:'Basic Statistics & Data Literacy',cr:2},
+  ],
+  2:[
+    {tag:'tag-ko',label:'한국어',name:'비즈니스 한국어 중급',en:'Intermediate Business Korean',cr:3},
+    {tag:'tag-ko',label:'한국어',name:'비즈니스 문서 작성',en:'Business Document Writing in Korean',cr:3},
+    {tag:'tag-ko',label:'한국어',name:'한국어 읽기·쓰기',en:'Korean Reading & Writing',cr:3},
+    {tag:'tag-ai',label:'AI',name:'AI와 언어교육',en:'AI in Language Education',cr:3},
+    {tag:'tag-ai',label:'AI',name:'챗봇과 자연어처리 입문',en:'Chatbot & NLP Introduction',cr:2},
+    {tag:'tag-sf',label:'스마트팜',name:'스마트팜 기술 및 IoT (남서울대)',en:'Smart Farm Tech & IoT (Namseoul)',cr:3},
+    {tag:'tag-sf',label:'스마트팜',name:'농업 데이터 분석 (남서울대)',en:'Agricultural Data Analysis',cr:3},
+    {tag:'tag-core',label:'교양',name:'글로벌 비즈니스 커뮤니케이션',en:'Global Business Communication',cr:2},
+  ],
+  3:[
+    {tag:'tag-ko',label:'한국어',name:'비즈니스 한국어 고급',en:'Advanced Business Korean',cr:3},
+    {tag:'tag-ko',label:'한국어',name:'한국어 교수법 기초',en:'Fundamentals of Korean Teaching',cr:3},
+    {tag:'tag-ko',label:'한국어',name:'한국 문화와 비즈니스 예절',en:'Korean Culture & Business Etiquette',cr:3},
+    {tag:'tag-ai',label:'AI',name:'AI 기반 교육콘텐츠 제작',en:'AI-Based Educational Content Creation',cr:3},
+    {tag:'tag-ai',label:'AI',name:'빅데이터와 AI 활용',en:'Big Data & AI Applications',cr:3},
+    {tag:'tag-sf',label:'스마트팜',name:'스마트팜 경영 (남서울대)',en:'Smart Farm Management',cr:3},
+    {tag:'tag-sf',label:'스마트팜',name:'지속가능 농업과 글로벌 트렌드',en:'Sustainable Agriculture & Global Trends',cr:3},
+    {tag:'tag-core',label:'교양',name:'창업과 기업가정신',en:'Entrepreneurship & Startup',cr:2},
+  ],
+  4:[
+    {tag:'tag-ko',label:'한국어',name:'한국어 교육 현장 실습',en:'Korean Language Teaching Practicum',cr:3},
+    {tag:'tag-ko',label:'한국어',name:'전공 종합 세미나',en:'Major Comprehensive Seminar',cr:3},
+    {tag:'tag-ko',label:'한국어',name:'한국어-영어 비즈니스 통역',en:'Korean-English Business Interpretation',cr:3},
+    {tag:'tag-ai',label:'AI',name:'AI 교육혁신과 미래',en:'AI-Driven Education Innovation',cr:3},
+    {tag:'tag-ai',label:'AI',name:'AI 윤리와 사회',en:'AI Ethics & Society',cr:2},
+    {tag:'tag-sf',label:'스마트팜',name:'스마트팜 프로젝트 (남서울대)',en:'Smart Farm Capstone Project',cr:3},
+    {tag:'tag-sf',label:'스마트팜',name:'태평양 지역 농업 개발',en:'Pacific Region Agricultural Development',cr:3},
+    {tag:'tag-core',label:'교양',name:'졸업논문/캡스톤디자인',en:'Graduation Thesis / Capstone Design',cr:3},
+  ]
+};
+
+function renderYear(y){
+  const cs = curriculum[y];
+  const total = cs.reduce((s,c)=>s+c.cr,0);
+  let h = '<div class="course-grid">';
+  cs.forEach(c=>{
+    h+=`<div class="course-card"><span class="course-tag ${c.tag}">${c.label}</span><div class="course-name">${c.name}</div><div class="course-name-en">${c.en}</div><div class="course-credits">학점: <span>${c.cr}</span></div></div>`;
+  });
+  h+='</div>';
+  h+=`<div style="margin-top:8px;font-size:12px;color:var(--muted);text-align:right">${y}학년 총 학점: <strong style="color:var(--text)">${total}학점</strong></div>`;
+  document.getElementById('year-content').innerHTML=h;
+}
+
+function setYear(y,btn){
+  document.querySelectorAll('.year-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderYear(y);
+}
+
+function setTab(tab,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('submit-area').style.display=(tab==='apply'||tab==='docs')?'block':'none';
+}
+
+function setLang(lang,btn){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.bi-ko').forEach(el=>el.style.display=lang==='en'?'none':'block');
+  document.querySelectorAll('.bi-en').forEach(el=>el.style.display=lang==='ko'?'none':'block');
+}
+
+function g(id){return (document.getElementById(id)||{}).value||''}
+
+function exportCSV(){
+  const headers = [
+    "성명(한글)","성명(영문)","생년월일","성별","국적","여권번호","이메일","연락처","주소",
+    "최종학력","졸업연도","학교명","학교소재지",
+    "TOPIK급수","한국어학습기간","기타언어",
+    "지원학과","지원학기","관심트랙",
+    "학업계획서①성장과정","학업계획서②지원동기","학업계획서③진로계획"
+  ];
+  const vals = [
+    g('f_name_kr'),g('f_name_en'),g('f_dob'),g('f_gender'),g('f_nationality'),g('f_passport'),
+    g('f_email'),g('f_phone'),g('f_address'),
+    g('f_edu'),g('f_grad_year'),g('f_school'),g('f_school_loc'),
+    g('f_topik'),g('f_kor_dur'),g('f_langs'),
+    g('f_dept'),g('f_semester'),g('f_track'),
+    g('f_stmt1'),g('f_stmt2'),g('f_stmt3')
+  ];
+  const esc = v => '"'+String(v).replace(/"/g,'""')+'"';
+  const csv = '\uFEFF' + headers.map(esc).join(',') + '\n' + vals.map(esc).join(',') + '\n';
+  const blob = new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download='KSCU_Vanuatu_지원자_'+Date.now()+'.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  const t=document.getElementById('toast');
+  t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+function submitApp(){
+  if(!g('f_name_en')||!g('f_passport')||!g('f_email')){
+    alert('필수 항목을 모두 입력해 주세요.\nPlease fill in all required fields (*).');
+    return;
+  }
+  exportCSV();
+  alert('지원서가 제출되었습니다. CSV 파일을 저장해 엑셀에 붙여넣으세요.\nApplication submitted. Save the CSV file and paste into Excel.');
+}
+
+renderYear(1);
+</script>
+</body>
+</html>
